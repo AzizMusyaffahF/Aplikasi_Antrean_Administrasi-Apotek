@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #eef1f4; color: #1a1a1a; font-size: 16px; -webkit-text-size-adjust: 100%; }
+.app { max-width: 1200px; margin: 0 auto; padding: 8px; }
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 6px; font-size: 20px; }
+.sub { margin: 0 0 10px; color: #444; font-size: 14px; }
+.err { color: #b00020; font-weight: bold; margin: 0 0 8px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; background: #fff; border: 2px solid #1a1a1a; padding: 8px 12px; margin-bottom: 8px; }
+.date { color: #444; font-size: 14px; }
+.clock { font-size: 30px; font-weight: bold; font-variant-numeric: tabular-nums; }
+.actions { display: flex; width: 100%; margin-top: 6px; }
+.actions .btn { flex: 1; margin: 0 4px 0 0; }
+.actions .btn:last-child { margin-right: 0; }
+
+.banner { padding: 10px 12px; margin-bottom: 8px; font-weight: bold; border-left: 8px solid; }
+.banner.warn { background: #fff3cd; border-color: #b36b00; }
+.banner.danger { background: #fde0e0; border-color: #b00020; }
+.banner.info { background: #dcecff; border-color: #0b3d91; }
+
+.layout { display: flex; flex-wrap: wrap; margin: 0 -6px; }
+.colMain { flex: 1 1 380px; max-width: 640px; margin: 0 6px 12px; }
+.colLog { flex: 1 1 320px; margin: 0 6px 12px; }
+.card { background: #fff; border: 2px solid #1a1a1a; padding: 10px; }
+
+/* tampilan nomor: menempel di atas saat layar HP digulir ke tombol bawah */
+.display { position: -webkit-sticky; position: sticky; top: 0; z-index: 2; background: #fff; border: 3px solid #0b3d91; padding: 6px 10px 8px; margin-bottom: 10px; }
+.dispTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.label { font-weight: bold; font-size: 14px; }
+.num { text-align: center; font-size: 96px; line-height: 1.05; font-weight: bold; font-variant-numeric: tabular-nums; }
+.state { font-weight: bold; font-size: 14px; padding: 2px 10px; border: 2px solid #1a1a1a; background: #fff; }
+.state.running { background: #0a6b3d; color: #fff; border-color: #0a6b3d; }
+.state.calling { background: #0b3d91; color: #fff; border-color: #0b3d91; }
+.state.confirmed { background: #dcecff; border-color: #0b3d91; color: #0b3d91; }
+.state.stopped { background: #ffd54a; }
+.state.finished { background: #b00020; color: #fff; border-color: #b00020; }
+.chips { display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { font-size: 13px; font-weight: bold; padding: 2px 10px; margin: 0 4px 4px; border: 2px solid #777; color: #555; }
+.chip.on { border-color: #0a6b3d; color: #0a6b3d; }
+.chip.muted { border-color: #b00020; color: #b00020; }
+
+.timerRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.countdown { font-size: 52px; font-weight: bold; font-variant-numeric: tabular-nums; margin-right: 14px; }
+.countdown.off { color: #999; }
+.countdown.warn { color: #b00020; }
+.countdown.frozen { color: #0b3d91; }
+.calls { display: flex; }
+.pill { min-width: 54px; text-align: center; font-size: 20px; font-weight: bold; padding: 4px 6px; margin-right: 6px; border: 2px solid #777; color: #777; background: #fff; }
+.pill.on { background: #0a6b3d; border-color: #0a6b3d; color: #fff; }
+.callTxt { margin-top: 4px; font-size: 15px; font-weight: bold; }
+
+.secTitle { margin: 4px 0 8px; font-size: 16px; padding-bottom: 4px; border-bottom: 3px solid #0b3d91; }
+.quick { margin-top: 14px; padding: 8px; background: #e9ecf1; border: 2px dashed #555; }
+.quick .secTitle { border-bottom-color: #555; }
+
+.grid { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+.btn { display: block; min-height: 58px; margin: 0 4px 8px; padding: 8px 10px; font: bold 17px "Segoe UI", Arial, sans-serif; color: #1a1a1a; background: #fff; border: 2px solid #1a1a1a; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn:active { background: #d5d9e0; }
+.btn:focus { outline: 4px solid #ff9800; }
+.btn.big { min-height: 70px; font-size: 24px; }
+.btn.huge { min-height: 110px; font-size: 34px; }
+.btn.small { min-height: 44px; font-size: 16px; }
+.btn.primary { background: #0b3d91; border-color: #0b3d91; color: #fff; }
+.btn.ok { background: #0a6b3d; border-color: #0a6b3d; color: #fff; }
+.btn.amber { background: #ffd54a; }
+.btn.danger { color: #b00020; border-color: #b00020; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.w100 { flex: 1 1 calc(100% - 8px); }
+.w50 { flex: 1 1 calc(50% - 8px); }
+
+.scroll { max-height: 360px; overflow: auto; }
+.scroll.tall { max-height: 380px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ccc; }
+th { background: #1a1a1a; color: #fff; position: sticky; top: 0; }
+td.n { font-weight: bold; font-size: 18px; }
+.tag { display: inline-block; padding: 1px 10px; font-weight: bold; border: 2px solid; }
+.tag.Dipanggil { color: #0b3d91; border-color: #0b3d91; }
+.tag.Hadir { color: #fff; background: #0a6b3d; border-color: #0a6b3d; }
+.tag.Angus { color: #fff; background: #b00020; border-color: #b00020; }
+
+.overlay { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; padding: 10px; z-index: 10; }
+.modal { background: #fff; border: 3px solid #1a1a1a; padding: 14px; width: 100%; max-width: 640px; max-height: 95vh; overflow: auto; }
+.confirmTxt { font-size: 18px; }
+.numInput { width: 100%; font: bold 40px "Segoe UI", Arial, sans-serif; text-align: center; padding: 8px; margin-bottom: 10px; border: 3px solid #1a1a1a; }
+
+@keyframes blink { 0%, 100% { background: #fff; } 50% { background: #ffe066; } }
+.display.flash { animation: blink 0.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .display.flash { animation: none; background: #ffe066; } }
+
+@media (max-width: 420px) {
+  .num { font-size: 84px; }
+  .countdown { font-size: 46px; }
+  .btn { font-size: 16px; }
+  .btn.big { font-size: 22px; }
+}
+@media (min-width: 900px) {
+  .display { position: static; }
+  .actions { width: auto; margin-top: 0; }
+  .actions .btn { flex: none; margin-left: 8px; margin-right: 0; padding: 8px 16px; }
+  h1 { font-size: 26px; }
+  .clock { font-size: 36px; }
+}
